@@ -101,7 +101,29 @@
 .split-word { display: inline-block; animation: word-rise 1s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: calc(var(--intro-delay, 0s) + 0.12s + var(--i, 0) * 0.06s); }
 .accent-stroke { stroke-dasharray: 1; animation: stroke-draw 0.9s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: calc(var(--intro-delay, 0s) + 0.9s); }
 
+/* ---- Coming soon page (components/ComingSoon.tsx) ----
+   A white curtain where the logo builds itself (blocks stack bottom-up, then the wordmark, rule and tagline),
+   then the curtain lifts away to reveal the page. Pure CSS, plays once per page load. */
+@keyframes logo-block { from { opacity: 0; transform: translateY(-70%); } }
+@keyframes logo-rise { from { opacity: 0; transform: translateY(12%); } }
+@keyframes logo-rule { from { transform: scaleX(0); } }
+@keyframes curtain-lift { to { transform: translateY(-100%); visibility: hidden; } }
+.logo-intro .logo-block {
+  transform-box: fill-box; transform-origin: center bottom;
+  animation: logo-block 0.6s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: calc(0.15s + var(--i, 0) * 0.08s);
+}
+.logo-intro .logo-letters { transform-box: fill-box; animation: logo-rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.45s both; }
+.logo-intro .logo-rule { transform-box: fill-box; transform-origin: left center; animation: logo-rule 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.65s both; }
+.logo-intro .logo-tag { animation: page-in 0.7s ease-out 0.9s both; }
+.cs-curtain {
+  position: fixed; inset: 0; z-index: 70; display: grid; place-items: center; background: #fff;
+  animation: curtain-lift 0.9s cubic-bezier(0.76, 0, 0.24, 1) 1.55s forwards;
+}
+/* Header and company strip arrive after the headline; --d sets the delay. */
+.cs-late { animation: intro-rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: var(--d, 2s); }
+
 @media (prefers-reduced-motion: reduce) {
+  .cs-curtain { display: none; }
   html { scroll-behavior: auto; }
   * { transition: none !important; animation: none !important; }
 }

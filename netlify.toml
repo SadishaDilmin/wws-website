@@ -7,3 +7,5 @@
 
 [build.environment]
   NODE_VERSION = "22"
+  # Coming-soon switch: don't set it here. Add COMING_SOON = true in the Netlify dashboard
+  # (Site configuration -> Environment variables) and trigger a deploy; delete it or set false to go live.

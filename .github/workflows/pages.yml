@@ -34,6 +34,9 @@ jobs:
         run: npm run build
         env:
           GITHUB_PAGES: "true"
+          # Coming-soon switch: set the repo variable COMING_SOON to "true" (Settings -> Secrets and variables
+          # -> Actions -> Variables) and re-run this workflow. Unset or "false" publishes the full site.
+          COMING_SOON: ${{ vars.COMING_SOON }}
       - run: touch out/.nojekyll
       - uses: actions/upload-pages-artifact@v3
         with:

@@ -9,11 +9,16 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import { MotionProvider, ScrollProgress } from "@/components/motion";
+import ComingSoon from "@/components/ComingSoon";
 import { site } from "@/lib/site";
+import { comingSoon } from "@/lib/flags";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: { default: "WWS Group of Companies | Roofing, Construction & Electricals", template: "%s | WWS Group" },
+  title: {
+    default: comingSoon ? "WWS Group of Companies | New website coming soon" : "WWS Group of Companies | Roofing, Construction & Electricals",
+    template: "%s | WWS Group",
+  },
   description:
     "The WWS Group of Companies: WWS Roofing Products, WWS Construction & Electricals and the upcoming WWS Hotel. Building Sri Lanka since 2006.",
   openGraph: { type: "website", siteName: site.name, locale: "en_LK" },
@@ -36,11 +41,18 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body suppressHydrationWarning>
         <MotionProvider>
-          <ScrollProgress />
-          <Header />
-          <main>{children}</main>
-          <Footer />
-          <WhatsAppButton />
+          {/* COMING_SOON switch (lib/flags.ts): on -> every URL shows the coming-soon page; off -> the full site. */}
+          {comingSoon ? (
+            <ComingSoon />
+          ) : (
+            <>
+              <ScrollProgress />
+              <Header />
+              <main>{children}</main>
+              <Footer />
+              <WhatsAppButton />
+            </>
+          )}
         </MotionProvider>
       </body>
     </html>

@@ -12,8 +12,9 @@ const INTERVAL = 6500; // ms each photo stays up
  * Renders the photos, the text scrim (.hero-scrim) and the small slide controls at the foot of the hero.
  * - The first photo is in the server HTML, so the hero paints without JavaScript; the rest load after mount.
  * - Auto-advance stops for "reduce motion" and while the tab is hidden; the controls always work.
+ * - controls={false} leaves out the counter and slide buttons (used by the coming-soon page).
  */
-export function HeroSlideshow({ slides }: { slides: HeroSlide[] }) {
+export function HeroSlideshow({ slides, controls = true }: { slides: HeroSlide[]; controls?: boolean }) {
   const ref = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
   const [index, setIndex] = useState(0);
@@ -53,7 +54,7 @@ export function HeroSlideshow({ slides }: { slides: HeroSlide[] }) {
         <div className="hero-scrim" />
       </div>
 
-      {slides.length > 1 && (
+      {controls && slides.length > 1 && (
         <div className="container-site pointer-events-none absolute inset-x-0 bottom-7 flex items-center gap-5 sm:bottom-9">
           <p className="min-w-0 truncate text-[13px] font-medium tracking-wide text-white/80" aria-live="off">
             <span className="tabular-nums text-white">{String(index + 1).padStart(2, "0")}</span>

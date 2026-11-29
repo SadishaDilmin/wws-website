@@ -18,6 +18,12 @@ npm install
 npm run dev
 ```
 
+## Coming-soon switch
+While the site is still in development, set `COMING_SOON=true` to show a full-screen "coming soon" page on every URL (`components/ComingSoon.tsx`). Remove it or set `COMING_SOON=false` to show the full website. The site is built ahead of time, so a change only takes effect after the next build/deploy.
+- Local: add `COMING_SOON=true` to `.env.local` (see `.env.example`), then restart `npm run dev`
+- Netlify: Site configuration → Environment variables → `COMING_SOON`, then trigger a deploy
+- GitHub Pages preview: repo Settings → Secrets and variables → Actions → Variables → `COMING_SOON`, then re-run the workflow
+
 ## Contact form email
 Set these environment variables in Vercel (Settings → Environment Variables):
 - `RESEND_API_KEY` – from resend.com
