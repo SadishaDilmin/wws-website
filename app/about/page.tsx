@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { PageHero, SectionHeading, CtaBanner } from "@/components/Section";
 import { TargetIcon, FlagIcon, ShieldIcon, UserIcon, HomeIcon, BoltIcon, BedIcon } from "@/components/Icons";
-import { Stagger, StaggerItem, ImageReveal, CountUp, DrawLine } from "@/components/motion";
+import { Stagger, StaggerItem, ImageReveal, DrawLine } from "@/components/motion";
 
 export const metadata: Metadata = {
   title: "About Us",
@@ -53,8 +53,8 @@ const gallery = [
 ];
 
 const companies = [
-  { href: "/roofing", icon: HomeIcon, tag: "Roofing & cladding", n: "WWS Roofing Products", d: "Zinc-aluminium roofing and cladding sheets, gutters and accessories, with installation." },
-  { href: "/construction-electricals", icon: BoltIcon, tag: "Since 2006", n: "WWS Construction & Electricals", d: "Construction and electrical contracting for projects of every size." },
+  { href: "/roofing", icon: HomeIcon, tag: "Roofing & cladding", n: "WWS Roofing Products", d: "REEGO zinc-aluminium roofing and cladding sheets, gutters and accessories, with installation." },
+  { href: "/construction-electricals", icon: BoltIcon, tag: "Building & electrical", n: "WWS Construction & Electricals", d: "Construction and electrical contracting for projects of every size." },
   { href: "/hotel", icon: BedIcon, tag: "Coming soon", n: "WWS Hotel", d: "A new hospitality venture from the WWS Group." },
 ];
 
@@ -67,7 +67,7 @@ export default function About() {
       <section className="py-20 sm:py-28">
         <div className="container-site grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
           <ImageReveal className="relative aspect-square overflow-hidden rounded-2xl">
-            <Image src="/images/story-machine.jpg" alt="A WWS sheet going through the crimping machine" fill sizes="(min-width:1024px) 50vw, 100vw" className="object-cover" />
+            <Image src="/images/factory-forming-rollers.jpg" alt="Forming rollers shaping a WWS roofing sheet" fill sizes="(min-width:1024px) 50vw, 100vw" className="object-cover" />
           </ImageReveal>
           <div className="space-y-6">
             <SectionHeading eyebrow="Who we are" title="One group, built on quality and trust" />
@@ -83,7 +83,7 @@ export default function About() {
               {([[20, "+", "Years in construction"], [2013, "", "WWS Group founded"], [3, "", "Businesses in the group"]] as const).map(([n, suffix, l]) => (
                 <StaggerItem key={l} className="rounded-xl bg-mist p-5">
                   <dt className="sr-only">{l}</dt>
-                  <dd className="font-display text-3xl font-bold text-navy sm:text-4xl"><CountUp value={n} suffix={suffix} /></dd>
+                  <dd className="font-display text-3xl font-bold text-navy sm:text-4xl">{n}{suffix}</dd>
                   <dd className="mt-1 text-sm leading-snug text-muted">{l}</dd>
                 </StaggerItem>
               ))}
@@ -118,7 +118,6 @@ export default function About() {
               <StaggerItem as="li" key={m.y}>
                 <div className="flex items-center gap-3">
                   <span className={`relative h-5 w-5 shrink-0 rounded-full border-4 border-brand ${m.current ? "bg-brand" : "bg-white"}`}>
-                    {m.current && <span aria-hidden="true" className="absolute -inset-1 animate-ping rounded-full bg-brand/40" />}
                   </span>
                   {i < journey.length - 1 && <DrawLine delay={0.3 + i * 0.2} className="hidden h-0.5 flex-1 bg-brand/30 lg:block" />}
                 </div>

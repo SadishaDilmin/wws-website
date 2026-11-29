@@ -3,6 +3,7 @@ import { HeroSlideshow, type HeroSlide } from "./HeroSlideshow";
 import { Stagger, SplitWords } from "./motion";
 import { PhoneIcon, WhatsAppIcon, PinIcon } from "./Icons";
 import { site, companies } from "@/lib/site";
+import { waLink } from "@/lib/whatsapp";
 
 /*
  * Full-screen "coming soon" page, shown on every URL while COMING_SOON is on (see lib/flags.ts).
@@ -23,7 +24,7 @@ const slides: HeroSlide[] = [
   { src: "/images/factory-production-line.jpg", label: "Production line" },
 ];
 
-const whatsappHref = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent("Hi WWS, I'd like to make an enquiry.")}`;
+const whatsappHref = waLink();
 
 export default function ComingSoon() {
   return (

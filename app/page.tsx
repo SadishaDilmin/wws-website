@@ -3,7 +3,7 @@ import Link from "next/link";
 import { SectionHeading, CtaBanner } from "@/components/Section";
 import { ArrowIcon, HomeIcon, BoltIcon, BedIcon, ShieldIcon, ToolIcon, FactoryIcon } from "@/components/Icons";
 import { companies, site } from "@/lib/site";
-import { Stagger, StaggerItem, SplitWords, Typewriter, CountUp } from "@/components/motion";
+import { Stagger, StaggerItem, SplitWords } from "@/components/motion";
 import { HeroSlideshow, type HeroSlide } from "@/components/HeroSlideshow";
 
 const icons = { roofing: HomeIcon, construction: BoltIcon, hotel: BedIcon } as const;
@@ -12,6 +12,12 @@ const strengths = [
   { icon: ShieldIcon, t: "Quality you can trust", d: "Every WWS company is built on careful work and honest advice." },
   { icon: ToolIcon, t: "Our own skilled teams", d: "Trained technical staff deliver the work, not outside crews." },
   { icon: FactoryIcon, t: "Made and managed in Sri Lanka", d: "From our Siyambalape factory to sites across the island." },
+];
+
+// The two operating businesses, linked from the hero.
+const routes = [
+  { href: "/roofing", name: "WWS Roofing Products", text: "REEGO roofing sheets, gutters and installation" },
+  { href: "/construction-electricals", name: "WWS Construction & Electricals", text: "Building and electrical contracting since 2006" },
 ];
 
 // Homepage hero photos, in the order they are shown. The label appears at the foot of the hero.
@@ -29,21 +35,27 @@ export default function GroupHome() {
       {/* Hero */}
       <section className="relative isolate overflow-hidden bg-navy-deep">
         <HeroSlideshow slides={heroSlides} />
-        <Stagger trigger="mount" delay={0.15} stagger={0.12} className="container-site pb-32 pt-24 sm:pb-40 sm:pt-32 lg:pb-48 lg:pt-40">
+        <Stagger trigger="mount" delay={0.15} stagger={0.12} className="container-site pb-24 pt-16 sm:pb-32 sm:pt-24 lg:pb-36 lg:pt-28">
           <StaggerItem as="p" variant="fade" className="eyebrow text-brand-light">{site.group}</StaggerItem>
-          <h1 className="mt-5 max-w-4xl text-[42px] font-bold leading-[1.04] text-white sm:text-6xl lg:text-[80px]">
+          <h1 className="mt-5 max-w-4xl text-[40px] font-bold leading-[1.04] text-white sm:text-6xl lg:text-[76px]">
             <SplitWords text="Building Sri Lanka since 2006" accent={["2006"]} />
           </h1>
-          <StaggerItem as="p" className="mt-7 min-h-[2.8em] font-display text-xl font-semibold leading-snug text-white sm:min-h-[1.4em] sm:text-2xl">
-            <span className="text-white/70">We deliver </span>
-            <Typewriter className="block sm:inline" words={["roofing that lasts.", "construction you can trust.", "electrical works done right.", "a new hotel, coming soon."]} />
+          <StaggerItem as="p" className="mt-6 max-w-xl text-lg leading-relaxed text-white/85">
+            Roofing, construction and electrical works from one group, backed by the WWS name.
           </StaggerItem>
-          <StaggerItem as="p" className="mt-5 max-w-xl text-lg leading-relaxed text-white/85">
-            One group, three businesses, all backed by the WWS name.
-          </StaggerItem>
-          <StaggerItem className="mt-10 flex flex-wrap gap-3">
-            <a href="#companies" className="btn-primary">Explore our companies <ArrowIcon /></a>
-            <Link href="/contact" className="btn-light">Contact us</Link>
+          {/* Both operating businesses, reachable from the first screen on any device. */}
+          <StaggerItem as="ul" className="mt-9 grid max-w-3xl gap-3 sm:grid-cols-2">
+            {routes.map((r) => (
+              <li key={r.href}>
+                <Link href={r.href} className="group flex h-full items-center gap-4 rounded-xl border border-white/20 bg-navy-deep/45 px-5 py-4 backdrop-blur-sm transition-colors duration-300 hover:border-white/45 hover:bg-navy-deep/65">
+                  <span className="min-w-0 flex-1">
+                    <span className="block font-display text-[17px] font-semibold leading-snug text-white">{r.name}</span>
+                    <span className="mt-1 block text-[14px] leading-snug text-white/75">{r.text}</span>
+                  </span>
+                  <ArrowIcon className="h-5 w-5 shrink-0 text-white" />
+                </Link>
+              </li>
+            ))}
           </StaggerItem>
         </Stagger>
       </section>
@@ -104,7 +116,7 @@ export default function GroupHome() {
             {([[2006, "", "Our journey began"], [2013, "", "WWS Group founded"], [3, "", "Businesses in the group"], [20, "+", "Years of experience"]] as const).map(([n, suffix, l]) => (
               <StaggerItem key={l} variant="fade" className="bg-white p-7 sm:p-9">
                 <dt className="sr-only">{l}</dt>
-                <dd className="font-display text-4xl font-bold text-navy sm:text-5xl"><CountUp value={n} suffix={suffix} /></dd>
+                <dd className="font-display text-4xl font-bold text-navy sm:text-5xl">{n}{suffix}</dd>
                 <dd className="mt-2 text-[15px] text-muted">{l}</dd>
               </StaggerItem>
             ))}

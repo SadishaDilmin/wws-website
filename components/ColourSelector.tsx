@@ -4,9 +4,10 @@ import Link from "next/link";
 import { m, AnimatePresence } from "motion/react";
 import { ease } from "./motion";
 import { sheetColours } from "@/lib/site";
-import { ArrowIcon } from "./Icons";
+import { ArrowIcon, WhatsAppIcon } from "./Icons";
+import { waLink, waMessages } from "@/lib/whatsapp";
 
-// Canvas size matches the 4:3 studio photo (public/images/colour-base.jpg, 1200x900).
+// Canvas size matches the 4:3 studio photo (public/images/colour-base.webp, 1200x900; a WebP of colour-base.jpg).
 const W = 960, H = 720;
 
 /**
@@ -44,7 +45,7 @@ export default function ColourSelector() {
     const load = (src: string) => new Promise<HTMLImageElement>((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src; });
     let cancelled = false;
     const prefix = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
-    Promise.all([load(`${prefix}/images/colour-base.jpg`), load(`${prefix}/images/colour-mask.png`)]).then(([base, mask]) => {
+    Promise.all([load(`${prefix}/images/colour-base.webp`), load(`${prefix}/images/colour-mask.png`)]).then(([base, mask]) => {
       if (cancelled || !canvasRef.current) return;
       const ctx = canvasRef.current.getContext("2d", { willReadFrequently: true })!;
       ctx.drawImage(base, 0, 0, W, H);
@@ -86,7 +87,7 @@ export default function ColourSelector() {
           <canvas ref={canvasRef} width={W} height={H} role="img" aria-label={`WWS roofing sheet in ${colour.name}`} className="block aspect-[4/3] h-auto w-full" />
           {!ready && <div className="absolute inset-0 grid place-items-center text-sm text-muted">Loading preview…</div>}
           <div className="absolute bottom-4 left-4 flex items-center gap-2 rounded-full bg-white/95 py-1.5 pl-1.5 pr-4 text-sm font-semibold shadow" aria-live="polite">
-            <m.span key={colour.hex} initial={{ scale: 0.4 }} animate={{ scale: 1 }} transition={{ type: "spring", stiffness: 500, damping: 22 }} className="h-6 w-6 rounded-full ring-1 ring-black/10" style={{ background: colour.hex }} />
+            <m.span key={colour.hex} initial={{ scale: 0.7 }} animate={{ scale: 1 }} transition={{ duration: 0.22, ease: "easeOut" }} className="h-6 w-6 rounded-full ring-1 ring-black/10" style={{ background: colour.hex }} />
             {colour.name}
           </div>
         </div>
@@ -125,13 +126,13 @@ export default function ColourSelector() {
               >
                 <span className="relative block aspect-square w-full max-w-[64px]">
                   {selected && (
-                    <m.span layoutId="swatch-ring" aria-hidden="true" className="absolute -inset-[6px] rounded-[16px] border-[3px] border-brand" transition={{ type: "spring", stiffness: 420, damping: 32 }} />
+                    <m.span layoutId="swatch-ring" aria-hidden="true" className="absolute -inset-[6px] rounded-[16px] border-[3px] border-brand" transition={{ duration: 0.24, ease: "easeOut" }} />
                   )}
                   <m.span
                     className="absolute inset-0 rounded-xl ring-1 ring-black/10"
                     style={{ background: bg }}
                     whileHover={{ y: -3 }}
-                    whileTap={{ scale: 0.9 }}
+                    whileTap={{ scale: 0.96 }}
                     animate={{ scale: selected ? 1.04 : 1 }}
                     transition={{ duration: 0.25, ease }}
                   />
@@ -153,6 +154,9 @@ export default function ColourSelector() {
           <Link href={`/contact?company=roofing&product=${encodeURIComponent("Roofing Sheets")}&colour=${encodeURIComponent(colour.name)}`} className="btn-primary">
             Get a quote in {colour.name} <ArrowIcon />
           </Link>
+          <a href={waLink(waMessages.sheets(colour.name))} target="_blank" rel="noopener noreferrer" className="btn-outline">
+            <WhatsAppIcon className="h-5 w-5 text-[#1DA851]" /> Ask on WhatsApp
+          </a>
         </div>
       </div>
     </div>

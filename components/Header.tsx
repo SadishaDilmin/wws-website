@@ -58,6 +58,10 @@ export default function Header() {
           <a href={`tel:${site.phoneHref}`} className="btn-primary hidden sm:inline-flex">
             <PhoneIcon /> {site.phone}
           </a>
+          {/* Phones: a compact call button, always one tap away. */}
+          <a href={`tel:${site.phoneHref}`} aria-label={`Call WWS on ${site.phone}`} className="btn-primary h-11 w-11 !p-0 sm:hidden">
+            <PhoneIcon className="h-[18px] w-[18px]" />
+          </a>
           <button
             className="rounded-lg p-2 text-ink xl:hidden"
             aria-label={open ? "Close menu" : "Open menu"}

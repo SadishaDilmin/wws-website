@@ -1,8 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowIcon, PhoneIcon } from "./Icons";
+import { ArrowIcon, WhatsAppIcon } from "./Icons";
 import { Stagger, StaggerItem, SplitWords, ParallaxBg, Reveal, RoofLines } from "./motion";
-import { site } from "@/lib/site";
+import { waLink, waMessageForCompany } from "@/lib/whatsapp";
 
 export function SectionHeading({
   eyebrow, title, intro, center = false, dark = false,
@@ -33,9 +33,9 @@ export function PageHero({ crumb, parent, title, intro, accent, image = "/images
       )}
       <Stagger trigger="mount" delay={0.1} className="container-site py-20 sm:py-28">
         <StaggerItem as="div" variant="fade">
-          <nav aria-label="Breadcrumb" className="mb-5 text-[13px] font-medium uppercase tracking-[0.16em] text-white/70">
-            <Link href="/" className="hover:text-white">Home</Link> <span aria-hidden="true">/</span>{" "}
-            {parent && (<><Link href={parent.href} className="hover:text-white">{parent.label}</Link> <span aria-hidden="true">/</span>{" "}</>)}
+          <nav aria-label="Breadcrumb" className="mb-3 text-[13px] font-medium uppercase tracking-[0.16em] text-white/70">
+            <Link href="/" className="inline-block py-2 hover:text-white">Home</Link> <span aria-hidden="true">/</span>{" "}
+            {parent && (<><Link href={parent.href} className="inline-block py-2 hover:text-white">{parent.label}</Link> <span aria-hidden="true">/</span>{" "}</>)}
             <span className="text-white">{crumb}</span>
           </nav>
         </StaggerItem>
@@ -60,7 +60,9 @@ export function CtaBanner({
         <SectionHeading dark eyebrow={eyebrow} title={title} intro={text} />
         <Reveal variant="right" delay={0.2} className="flex flex-wrap gap-3">
           <Link href={company ? `/contact?company=${company}` : "/contact"} className="btn-primary">Get a free quote <ArrowIcon /></Link>
-          <a href={`tel:${site.phoneHref}`} className="btn-light"><PhoneIcon /> {site.phone}</a>
+          <a href={waLink(waMessageForCompany(company))} target="_blank" rel="noopener noreferrer" className="btn-light">
+            <WhatsAppIcon className="h-5 w-5 text-[#1DA851]" /> WhatsApp us
+          </a>
         </Reveal>
       </div>
     </section>

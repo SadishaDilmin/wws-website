@@ -59,7 +59,7 @@ export default function ConstructionElectricals() {
               <StaggerItem as="li" key={t} className="card-lift group rounded-2xl bg-white p-7">
                 <div className="flex items-start justify-between">
                   <span className="grid h-12 w-12 place-items-center rounded-full bg-brand-soft text-brand transition-colors duration-500 group-hover:bg-brand group-hover:text-white"><I /></span>
-                  <span className="font-display text-sm font-semibold text-navy/30">0{i + 1}</span>
+                  <span aria-hidden="true" className="font-display text-sm font-semibold text-muted">0{i + 1}</span>
                 </div>
                 <h3 className="mt-6 text-xl font-semibold">{t}</h3>
                 <p className="mt-2 text-[15px] leading-relaxed text-muted">{d}</p>

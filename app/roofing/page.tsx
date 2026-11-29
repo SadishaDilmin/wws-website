@@ -2,10 +2,11 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { SectionHeading } from "@/components/Section";
-import { Reveal, Stagger, StaggerItem, SplitWords, ParallaxBg, ImageReveal, CountUp } from "@/components/motion";
+import { Reveal, Stagger, StaggerItem, SplitWords, ParallaxBg, ImageReveal } from "@/components/motion";
 import Faq from "@/components/Faq";
-import { ArrowIcon, CheckIcon, PhoneIcon, ShieldIcon, SunRainIcon, FactoryIcon, ToolIcon } from "@/components/Icons";
+import { ArrowIcon, CheckIcon, PhoneIcon, ShieldIcon, SunRainIcon, FactoryIcon, ToolIcon, HomeIcon, WhatsAppIcon } from "@/components/Icons";
 import { site, products, sheetColours } from "@/lib/site";
+import { waLink, waMessages } from "@/lib/whatsapp";
 
 export const metadata: Metadata = {
   title: "Roofing Sheets in Sri Lanka",
@@ -16,6 +17,19 @@ const stats = [
   { n: 2006, l: "The year our journey in construction began" },
   { n: 2013, l: "WWS Group established, bringing our companies together" },
   { n: 10, l: "Standard sheet colours to match any building" },
+];
+
+const audiences = [
+  {
+    icon: HomeIcon, title: "For your home",
+    text: "Pick a colour, see how it looks on a real sheet, and get a free estimate with installation by our own team.",
+    primary: { href: "/roofing/products/roofing-sheets", label: "See colours" }, wa: waMessages.home,
+  },
+  {
+    icon: FactoryIcon, title: "For builders and bulk orders",
+    text: "Sheets cut to length at our Siyambalape factory for contractors, factories and commercial projects.",
+    primary: { href: "/contact?company=roofing&audience=trade", label: "Request a project quote" }, wa: waMessages.trade,
+  },
 ];
 
 const reasons = [
@@ -48,7 +62,7 @@ export default function RoofingHome() {
           <div className="hero-scrim" />
         </ParallaxBg>
         <Stagger trigger="mount" delay={0.15} stagger={0.12} className="container-site py-24 sm:py-32 lg:py-40">
-          <StaggerItem as="p" variant="fade" className="eyebrow text-brand-light">{site.legalName}</StaggerItem>
+          <StaggerItem as="p" variant="fade" className="eyebrow text-brand-light">REEGO roofing sheets by WWS Roofing Products</StaggerItem>
           <h1 className="mt-4 max-w-3xl text-[40px] font-bold leading-[1.05] text-white sm:text-6xl lg:text-7xl">
             <SplitWords text="Quality roofing sheets built to last" accent={["last"]} />
           </h1>
@@ -62,11 +76,32 @@ export default function RoofingHome() {
         </Stagger>
       </section>
 
+      {/* Two routes in: homeowners and builders need different things first. */}
+      <section aria-label="Choose your route" className="border-b border-line py-10 sm:py-12">
+        <Stagger className="container-site grid gap-4 md:grid-cols-2" stagger={0.1}>
+          {audiences.map(({ icon: I, title, text, primary, wa }) => (
+            <StaggerItem key={title} className="flex flex-col rounded-2xl border border-line bg-white p-6 sm:p-7">
+              <div className="flex items-center gap-3">
+                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-brand-soft text-brand"><I className="h-5 w-5" /></span>
+                <h2 className="text-xl font-semibold">{title}</h2>
+              </div>
+              <p className="mt-3 flex-1 text-[15px] leading-relaxed text-muted">{text}</p>
+              <div className="mt-5 flex flex-wrap gap-3">
+                <Link href={primary.href} className="btn-primary">{primary.label} <ArrowIcon /></Link>
+                <a href={waLink(wa)} target="_blank" rel="noopener noreferrer" className="btn-outline">
+                  <WhatsAppIcon className="h-5 w-5 text-[#1DA851]" /> WhatsApp
+                </a>
+              </div>
+            </StaggerItem>
+          ))}
+        </Stagger>
+      </section>
+
       {/* About */}
       <section className="py-20 sm:py-28">
         <div className="container-site grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
           <ImageReveal className="relative aspect-[605/628] overflow-hidden rounded-2xl">
-            <Image src="/images/factory-team.jpg" alt="WWS team crimping a roofing sheet at the Siyambalape factory" fill sizes="(min-width:1024px) 50vw, 100vw" className="object-cover" />
+            <Image src="/images/factory-quality-check.jpg" alt="A WWS team member checking a sheet at the Siyambalape factory" fill sizes="(min-width:1024px) 50vw, 100vw" className="object-cover" />
           </ImageReveal>
           <div className="space-y-6">
             <SectionHeading eyebrow="Who we are" title="About WWS Roofing Products" />
@@ -86,7 +121,7 @@ export default function RoofingHome() {
         <Stagger className="container-site mt-16 grid gap-4 sm:grid-cols-3" stagger={0.12}>
           {stats.map((s) => (
             <StaggerItem key={s.n} className="rounded-2xl bg-mist p-7">
-              <p className="font-display text-5xl font-bold text-navy"><CountUp value={s.n} /></p>
+              <p className="font-display text-5xl font-bold text-navy">{s.n}</p>
               <p className="mt-2 text-[15px] leading-snug text-muted">{s.l}</p>
             </StaggerItem>
           ))}

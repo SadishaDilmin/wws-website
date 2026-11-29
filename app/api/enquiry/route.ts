@@ -2,7 +2,8 @@ import { NextResponse } from "next/server";
 
 /**
  * Receives quote requests from the contact form and emails them to WWS.
- * Email is sent through Resend (https://resend.com). Set these in Vercel → Settings → Environment Variables:
+ * Email is sent through Resend (https://resend.com), a third-party email service. Set these in the hosting
+ * provider's environment variables (Netlify: Site configuration → Environment variables):
  *   RESEND_API_KEY   – API key from Resend
  *   ENQUIRY_TO       – the WWS inbox that receives enquiries
  *   ENQUIRY_FROM     – a verified sender, e.g. "WWS Website <website@your-domain.lk>"
@@ -17,7 +18,9 @@ export async function POST(req: Request) {
 
   const data = {
     company: clean(body.company, 40), name: clean(body.name, 120), phone: clean(body.phone, 40), email: clean(body.email, 160),
-    location: clean(body.location, 120), product: clean(body.product, 80), colour: clean(body.colour, 60), message: clean(body.message),
+    location: clean(body.location, 120), product: clean(body.product, 80), colour: clean(body.colour, 60),
+    audience: body.audience === "home" ? "Homeowner" : body.audience === "trade" ? "Contractor or business" : "",
+    supply: clean(body.supply, 40), quantity: clean(body.quantity, 120), message: clean(body.message),
   };
   if (!data.name || !data.phone) return NextResponse.json({ error: "Please add your name and phone number." }, { status: 400 });
 

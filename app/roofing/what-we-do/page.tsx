@@ -111,7 +111,7 @@ export default function WhatWeDo() {
           <Stagger className="mt-14 grid gap-6 md:grid-cols-3" stagger={0.12}>
             {uses.map(({ icon: I, t, d }) => (
               <StaggerItem as="article" key={t} className="group card-lift rounded-2xl bg-mist p-8">
-                <span className="grid h-12 w-12 place-items-center rounded-full bg-brand text-white transition-transform duration-500 group-hover:rotate-[360deg]"><I /></span>
+                <span className="grid h-12 w-12 place-items-center rounded-full bg-brand text-white"><I /></span>
                 <h3 className="mt-5 text-2xl font-semibold">{t}</h3>
                 <p className="mt-2 text-[15px] leading-relaxed text-muted">{d}</p>
               </StaggerItem>

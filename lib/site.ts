@@ -26,20 +26,21 @@ export const nav = [
 ];
 
 export const roofingNav = [
-  { href: "/roofing", label: "Overview" },
-  { href: "/roofing/what-we-do", label: "What We Do" },
-  { href: "/roofing/products/roofing-sheets", label: "Roofing Sheets & Colours" },
+  // short: the label used on phones, so all three fit without sideways scrolling.
+  { href: "/roofing", label: "Overview", short: "Overview" },
+  { href: "/roofing/what-we-do", label: "What We Do", short: "What we do" },
+  { href: "/roofing/products/roofing-sheets", label: "Roofing Sheets & Colours", short: "Sheets & colours" },
 ];
 
 // The companies in the WWS Group. "key" is used by the contact form.
 export const companies = [
   {
     key: "roofing", href: "/roofing", name: "WWS Roofing Products", tag: "Roofing & cladding",
-    text: "Zinc-aluminium roofing and cladding sheets made at our Siyambalape factory, with gutters, accessories and installation.",
+    text: "REEGO zinc-aluminium roofing and cladding sheets made at our Siyambalape factory, with gutters, accessories and installation.",
     image: "/images/hero-curved-sheet.jpg", status: "live",
   },
   {
-    key: "construction", href: "/construction-electricals", name: "WWS Construction & Electricals", tag: "Since 2006",
+    key: "construction", href: "/construction-electricals", name: "WWS Construction & Electricals", tag: "Building & electrical",
     text: "Building construction and electrical works for projects of any size, delivered by our own technical team.",
     image: null, status: "live", // CONFIRM: add a construction project photo
   },
@@ -99,6 +100,6 @@ export const products = [
     slug: null,
     title: "Professional Installation",
     text: "Our trained team fixes WWS products to the correct technical standards.",
-    image: "/images/service-measuring.jpg",
+    image: "/images/factory-team-inspection.jpg",
   },
 ];

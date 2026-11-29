@@ -76,7 +76,7 @@
   /* Homepage slideshow: photos cross-fade; the one on show drifts in very slowly, and resets only once hidden. */
   .hero-slide { position: absolute; inset: 0; opacity: 0; transition: opacity 1.6s ease-in-out, scale 0s linear 1.6s; }
   .hero-slide.is-active { opacity: 1; }
-  .hero-slide.is-active.is-moving { scale: 1.07; transition: opacity 1.6s ease-in-out, scale 9s linear; }
+  .hero-slide.is-active.is-moving { scale: 1.04; transition: opacity 1.6s ease-in-out, scale 9s linear; }
   .hero-progress { animation: hero-progress linear both; }
   .hero-caption { display: inline-block; animation: page-in 0.9s ease-out both; }
   .card-img { transition: scale 0.7s cubic-bezier(0.22, 1, 0.36, 1); }

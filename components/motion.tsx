@@ -1,7 +1,7 @@
 "use client";
 import { createElement, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import {
-  LazyMotion, domMax, MotionConfig, m, animate, useInView, useReducedMotion, useScroll, useTransform, useSpring,
+  LazyMotion, domMax, MotionConfig, m, useReducedMotion, useScroll, useTransform,
   type Variants,
 } from "motion/react";
 
@@ -139,48 +139,44 @@ export function ImageReveal({ className, children, delay = 0 }: { className?: st
   );
 }
 
-/** Full-bleed hero background: settles from a zoom on load, then drifts slower than the page while scrolling. */
+/** True on phone-width screens. Starts false so the server HTML and first paint match. */
+export function useIsPhone() {
+  const [phone, setPhone] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 767px)");
+    const update = () => setPhone(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
+  return phone;
+}
+
+/**
+ * Full-bleed hero background: settles from a very slight zoom on load, then drifts a little slower than the page.
+ * The scroll drift is off on phones and for "reduce motion", keeping hero motion restrained.
+ */
 export function ParallaxBg({ children }: { children: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
+  const phone = useIsPhone();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
-  const y = useTransform(scrollYProgress, [0, 1], ["0%", reduce ? "0%" : "22%"]);
+  const y = useTransform(scrollYProgress, [0, 1], ["0%", "14%"]);
   return (
     <div ref={ref} className="absolute inset-0 -z-10 overflow-hidden">
-      <m.div style={{ y }} className="absolute inset-0">
+      <m.div style={reduce || phone ? undefined : { y }} className="absolute inset-0">
         <m.div
           data-reveal
           className="absolute inset-0"
-          initial={{ scale: 1.08 }}
+          initial={{ scale: 1.02 }}
           animate={{ scale: 1 }}
-          transition={{ duration: 2.2, ease }}
+          transition={{ duration: 1.6, ease }}
         >
           {children}
         </m.div>
       </m.div>
     </div>
   );
-}
-
-/** Number that counts up when it scrolls into view. Server HTML shows the final value. */
-export function CountUp({ value, suffix = "", className }: { value: number; suffix?: string; className?: string }) {
-  const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true, margin: "0px 0px -60px 0px" });
-  const reduce = useReducedMotion();
-  const from = value >= 1000 ? value - 25 : 0; // years roll forward a little; small counts start from zero
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || reduce) return;
-    if (!inView) { el.textContent = `${from}${suffix}`; return; }
-    const controls = animate(from, value, {
-      duration: 1.6, ease,
-      onUpdate: (v) => { el.textContent = `${Math.round(v)}${suffix}`; },
-    });
-    return () => controls.stop();
-  }, [inView, reduce, from, value, suffix]);
-
-  return <span ref={ref} className={`tabular-nums ${className ?? ""}`}>{value}{suffix}</span>;
 }
 
 /** Horizontal rule that draws itself from the left. */
@@ -196,51 +192,6 @@ export function DrawLine({ className, delay = 0 }: { className?: string; delay?:
       transition={{ duration: 1, ease, delay }}
     />
   );
-}
-
-/**
- * Types each phrase, holds, erases, and moves to the next, with a thin caret.
- * Server HTML (and reduced motion) shows the first phrase; screen readers get every phrase once.
- */
-export function Typewriter({ words, className }: { words: string[]; className?: string }) {
-  const reduce = useReducedMotion();
-  const [text, setText] = useState(words[0]);
-
-  useEffect(() => {
-    if (reduce || words.length < 2) return;
-    let word = 0, chars = words[0].length, deleting = true, timer: ReturnType<typeof setTimeout>;
-    const tick = () => {
-      let pause = deleting ? 32 : 70; // erase quickly, type at a calm pace
-      if (deleting) {
-        chars--;
-        if (chars === 0) { deleting = false; word = (word + 1) % words.length; pause = 350; }
-      } else {
-        chars++;
-        if (chars === words[word].length) { deleting = true; pause = 2400; } // hold the full phrase
-      }
-      setText(words[word].slice(0, chars));
-      timer = setTimeout(tick, pause);
-    };
-    timer = setTimeout(tick, 2800); // let the first phrase be read before it changes
-    return () => clearTimeout(timer);
-  }, [reduce, words]);
-
-  return (
-    <span className={className}>
-      <span className="sr-only">{words.join(", ")}</span>
-      <span aria-hidden="true">
-        {text}
-        <span className="ml-[0.08em] inline-block h-[0.95em] w-[2px] translate-y-[0.12em] animate-caret bg-current" />
-      </span>
-    </span>
-  );
-}
-
-/** Hairline at the very top of the window that fills as the page is read. */
-export function ScrollProgress() {
-  const { scrollYProgress } = useScroll();
-  const scaleX = useSpring(scrollYProgress, { stiffness: 140, damping: 30, mass: 0.3 });
-  return <m.div aria-hidden="true" style={{ scaleX }} className="fixed inset-x-0 top-0 z-[60] h-[2px] origin-left bg-brand" />;
 }
 
 /** Large outline roof chevrons, the WWS mark, that draw themselves in a hero. Purely decorative. */

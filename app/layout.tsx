@@ -1,17 +1,35 @@
 import type { Metadata } from "next";
-import "@fontsource/syne/600.css";
-import "@fontsource/syne/700.css";
-import "@fontsource/montserrat/400.css";
-import "@fontsource/montserrat/500.css";
-import "@fontsource/montserrat/600.css";
+import localFont from "next/font/local";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import WhatsAppButton from "@/components/WhatsAppButton";
-import { MotionProvider, ScrollProgress } from "@/components/motion";
+import { MotionProvider } from "@/components/motion";
 import ComingSoon from "@/components/ComingSoon";
 import { site } from "@/lib/site";
 import { comingSoon } from "@/lib/flags";
+
+// Self-hosted brand fonts (the latin files from @fontsource), preloaded with size-matched Arial fallbacks
+// so text doesn't jump when the font arrives. Tailwind's font-display / font-sans read these variables.
+const syne = localFont({
+  src: [
+    { path: "../node_modules/@fontsource/syne/files/syne-latin-600-normal.woff2", weight: "600" },
+    { path: "../node_modules/@fontsource/syne/files/syne-latin-700-normal.woff2", weight: "700" },
+  ],
+  variable: "--font-syne",
+  display: "swap",
+  adjustFontFallback: "Arial",
+});
+const montserrat = localFont({
+  src: [
+    { path: "../node_modules/@fontsource/montserrat/files/montserrat-latin-400-normal.woff2", weight: "400" },
+    { path: "../node_modules/@fontsource/montserrat/files/montserrat-latin-500-normal.woff2", weight: "500" },
+    { path: "../node_modules/@fontsource/montserrat/files/montserrat-latin-600-normal.woff2", weight: "600" },
+  ],
+  variable: "--font-montserrat",
+  display: "swap",
+  adjustFontFallback: "Arial",
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -32,7 +50,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     // Browser extensions (e.g. LocatorJS, Grammarly) add attributes to <html>/<body> before React loads.
     // suppressHydrationWarning ignores attribute differences on these two elements only, not their children.
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className={`${syne.variable} ${montserrat.variable}`} suppressHydrationWarning>
       <head>
         {/* Without JavaScript, show content that would otherwise wait for its entrance animation. */}
         <noscript>
@@ -46,7 +64,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <ComingSoon />
           ) : (
             <>
-              <ScrollProgress />
               <Header />
               <main>{children}</main>
               <Footer />
