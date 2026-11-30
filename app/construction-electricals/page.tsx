@@ -3,11 +3,13 @@ import Link from "next/link";
 import { PageHero, SectionHeading, CtaBanner } from "@/components/Section";
 import { ArrowIcon, BoltIcon, HomeIcon, FactoryIcon, ToolIcon, CheckIcon } from "@/components/Icons";
 import { Reveal, Stagger, StaggerItem } from "@/components/motion";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Construction & Electricals",
-  description: "WWS Construction & Electricals has delivered construction and electrical works across Sri Lanka since 2006.",
-};
+export const metadata: Metadata = pageMeta({
+  title: "Building & Electrical Contractors in Sri Lanka | WWS",
+  description: "WWS Construction & Electricals: building construction, electrical installations, industrial projects and renovations across Sri Lanka since 2006.",
+  path: "/construction-electricals",
+});
 
 // CONFIRM: service list and wording with WWS
 const services = [

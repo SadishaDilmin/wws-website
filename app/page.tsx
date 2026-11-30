@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { SectionHeading, CtaBanner } from "@/components/Section";
@@ -5,7 +6,13 @@ import { ArrowIcon, HomeIcon, BoltIcon, BedIcon, ShieldIcon, ToolIcon, FactoryIc
 import { companies, site } from "@/lib/site";
 import { Stagger, StaggerItem, SplitWords } from "@/components/motion";
 import { HeroSlideshow, type HeroSlide } from "@/components/HeroSlideshow";
+import { pageMeta } from "@/lib/seo";
 
+export const metadata: Metadata = pageMeta({
+  title: "Roofing Sheets & Construction in Sri Lanka | WWS Group",
+  description: "WWS Group of Companies: REEGO zinc-aluminium roofing sheets made at our Siyambalape factory, plus building and electrical contracting across Sri Lanka since 2006.",
+  path: "/",
+});
 const icons = { roofing: HomeIcon, construction: BoltIcon, hotel: BedIcon } as const;
 
 const strengths = [

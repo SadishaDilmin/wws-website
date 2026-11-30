@@ -5,11 +5,13 @@ import EnquiryForm from "@/components/EnquiryForm";
 import { PhoneIcon, WhatsAppIcon, ArrowIcon } from "@/components/Icons";
 import { site } from "@/lib/site";
 import { waLink } from "@/lib/whatsapp";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Contact Us",
-  description: "Contact the WWS Group of Companies for roofing products, construction and electrical works.",
-};
+export const metadata: Metadata = pageMeta({
+  title: "Contact WWS | Roofing Quotes & Project Enquiries",
+  description: "Get a free quote for roofing sheets, or discuss a construction or electrical project. Call, WhatsApp or send an enquiry to WWS in Siyambalape, Sri Lanka.",
+  path: "/contact",
+});
 
 /*
  * Layout: on phones, WhatsApp and Call come first (the quickest routes), then the form, then the address.

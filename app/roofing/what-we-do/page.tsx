@@ -6,11 +6,13 @@ import { ArrowIcon, CheckIcon, HomeIcon, FactoryIcon, BoltIcon } from "@/compone
 import { Stagger, StaggerItem } from "@/components/motion";
 import ProcessShowcase from "@/components/ProcessShowcase";
 import { products } from "@/lib/site";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "What We Do",
-  description: "WWS manufactures zinc-aluminium roofing and cladding sheets, gutters and accessories, and installs them with its own trained team.",
-};
+export const metadata: Metadata = pageMeta({
+  title: "Roofing, Cladding, Gutters & Installation | WWS Roofing",
+  description: "Roofing sheets, curved and crimped sheets, cladding, gutters, down pipes and accessories, made in Siyambalape and installed by our own team across Sri Lanka.",
+  path: "/roofing/what-we-do",
+});
 
 const process = [
   { t: "Quality coil", d: "We start with hi-tensile steel coil coated in zinc-aluminium.", img: "/images/process-coil.jpg", alt: "Zinc-aluminium steel coils stored at the WWS factory" },

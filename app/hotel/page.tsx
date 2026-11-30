@@ -3,11 +3,13 @@ import Link from "next/link";
 import { PageHero } from "@/components/Section";
 import { ArrowIcon, BedIcon } from "@/components/Icons";
 import { Stagger, StaggerItem } from "@/components/motion";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "WWS Hotel",
-  description: "A new hospitality venture from the WWS Group of Companies. Coming soon.",
-};
+export const metadata: Metadata = pageMeta({
+  title: "WWS Hotel | Coming Soon | WWS Group",
+  description: "A new hospitality venture from the WWS Group of Companies. Details about the hotel, its location and bookings will be shared soon.",
+  path: "/hotel",
+});
 
 export default function Hotel() {
   return (

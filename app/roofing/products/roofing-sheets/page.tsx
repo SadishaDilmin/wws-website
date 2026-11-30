@@ -3,11 +3,13 @@ import Link from "next/link";
 import ColourSelector from "@/components/ColourSelector";
 import { CtaBanner } from "@/components/Section";
 import { Stagger, StaggerItem, SplitWords, Reveal } from "@/components/motion";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Roofing Sheets",
-  description: "Zinc-aluminium coated hi-tensile roofing sheets in 10 colours. Preview every colour on a real WWS sheet.",
-};
+export const metadata: Metadata = pageMeta({
+  title: "Colour Roofing Sheets in Sri Lanka | REEGO by WWS",
+  description: "Zinc-aluminium roofing sheets in 10 colours, from maroon and green to blue and bronze. Preview each colour on a real REEGO sheet, then get a quote.",
+  path: "/roofing/products/roofing-sheets",
+});
 
 export default function RoofingSheets() {
   return (
@@ -21,7 +23,7 @@ export default function RoofingSheets() {
               </nav>
             </StaggerItem>
             <StaggerItem as="p" className="eyebrow">REEGO roofing sheets by WWS Roofing Products</StaggerItem>
-            <h1 className="mt-3 text-4xl font-bold leading-tight sm:text-5xl"><SplitWords text="Zinc-aluminium roofing sheets" /></h1>
+            <h1 className="mt-3 text-4xl font-bold leading-tight sm:text-5xl"><SplitWords text="Zinc-aluminium roofing sheets in Sri Lanka" /></h1>
             <StaggerItem as="p" className="mt-4 max-w-2xl text-[17px] leading-relaxed text-muted">
               Hi-tensile steel roofing sheets with a zinc-aluminium coating, made at our Siyambalape factory. Pick a colour to see how your roof will look.
             </StaggerItem>

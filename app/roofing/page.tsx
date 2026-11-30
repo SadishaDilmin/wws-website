@@ -7,11 +7,13 @@ import Faq from "@/components/Faq";
 import { ArrowIcon, CheckIcon, PhoneIcon, ShieldIcon, SunRainIcon, FactoryIcon, ToolIcon, HomeIcon, WhatsAppIcon } from "@/components/Icons";
 import { site, products, sheetColours } from "@/lib/site";
 import { waLink, waMessages } from "@/lib/whatsapp";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Roofing Sheets in Sri Lanka",
-  description: "WWS Roofing Products manufactures zinc-aluminium coated hi-tensile roofing and cladding sheets in Sri Lanka, with professional installation.",
-};
+export const metadata: Metadata = pageMeta({
+  title: "Zinc-Aluminium Roofing Sheets in Sri Lanka | WWS Roofing",
+  description: "REEGO zinc-aluminium roofing and cladding sheets, made, cut and curved at our Siyambalape factory, with gutters, accessories and installation. Get a free quote.",
+  path: "/roofing",
+});
 
 const stats = [
   { n: 2006, l: "The year our journey in construction began" },

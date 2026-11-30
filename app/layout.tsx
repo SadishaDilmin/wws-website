@@ -8,6 +8,7 @@ import { MotionProvider } from "@/components/motion";
 import ComingSoon from "@/components/ComingSoon";
 import { site } from "@/lib/site";
 import { comingSoon } from "@/lib/flags";
+import { businessJsonLd } from "@/lib/seo";
 
 // Self-hosted brand fonts (the latin files from @fontsource), preloaded with size-matched Arial fallbacks
 // so text doesn't jump when the font arrives. Tailwind's font-display / font-sans read these variables.
@@ -42,6 +43,9 @@ export const metadata: Metadata = {
   openGraph: { type: "website", siteName: site.name, locale: "en_LK" },
   // Large preview card on X/Twitter; the image itself comes from app/opengraph-image.tsx.
   twitter: { card: "summary_large_image" },
+  // Google Search Console "HTML tag" verification for WWS's Search Console account. The code is public by design
+  // (it sits in every page's HTML). GOOGLE_SITE_VERIFICATION in Netlify overrides it if Google issues a new one.
+  verification: { google: process.env.GOOGLE_SITE_VERIFICATION || "8zjmZipEyt2kPP2tsE9sSXz6uaHj4g5lyMN4-GTfKu8" },
   // Keep the GitHub Pages client preview out of search results (it still has placeholder details).
   ...(process.env.NEXT_PUBLIC_STATIC_EXPORT === "true" ? { robots: { index: false, follow: false } } : {}),
 };
@@ -56,6 +60,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <noscript>
           <style>{"[data-reveal]{opacity:1!important;transform:none!important;clip-path:none!important}"}</style>
         </noscript>
+        {/* Business details for Google (lib/seo.ts). */}
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(businessJsonLd()).replace(/</g, "\\u003c") }} />
       </head>
       <body suppressHydrationWarning>
         <MotionProvider>

@@ -4,11 +4,13 @@ import Link from "next/link";
 import { PageHero, SectionHeading, CtaBanner } from "@/components/Section";
 import { TargetIcon, FlagIcon, ShieldIcon, UserIcon, HomeIcon, BoltIcon, BedIcon } from "@/components/Icons";
 import { Stagger, StaggerItem, ImageReveal, DrawLine } from "@/components/motion";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "About Us",
-  description: "The story, values and team behind the WWS Group of Companies.",
-};
+export const metadata: Metadata = pageMeta({
+  title: "About WWS Group | Building Sri Lanka Since 2006",
+  description: "From a construction subcontractor in 2006 to a group with its own roofing sheet factory in Siyambalape. The story, values and factory behind WWS.",
+  path: "/about",
+});
 
 const journey = [
   { y: "2006", t: "The beginning", d: "WWS Construction & Electricals starts as a subcontractor." },
